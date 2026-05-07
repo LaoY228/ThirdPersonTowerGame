@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第三人称战斗爬塔游戏 - 官方下载</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: #0a0a0f;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 背景粒子效果 */
+        .bg-particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0f 70%);
+            z-index: -1;
+        }
+
+        .bg-particles::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #ff6b35, transparent),
+                radial-gradient(2px 2px at 40px 70px, #4ecdc4, transparent),
+                radial-gradient(2px 2px at 50px 160px, #ff6b35, transparent),
+                radial-gradient(2px 2px at 90px 40px, #fff, transparent),
+                radial-gradient(2px 2px at 130px 80px, #4ecdc4, transparent),
+                radial-gradient(2px 2px at 160px 120px, #ff6b35, transparent);
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: sparkle 4s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes sparkle {
+            from { transform: translateY(0); }
+            to { transform: translateY(-200px); }
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 顶部标题区 */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.2em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b35, #f7c948, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 0 0 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.2em;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .hero .version {
+            display: inline-block;
+            background: rgba(78, 205, 196, 0.15);
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #4ecdc4;
+        }
+
+        /* 游戏介绍 */
+        .intro {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .intro h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #f7c948;
+        }
+
+        .intro p {
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        /* 特性列表 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 107, 53, 0.4);
+        }
+
+        .feature-card h3 {
+            color: #ff6b35;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .feature-card p {
+            color: #999;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        /* 下载区域 */
+        .download-section {
+            text-align: center;
+            margin: 60px 0;
+            padding: 50px;
+            background: rgba(255, 107, 53, 0.05);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 20px;
+        }
+
+        .download-section h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .download-section .size-info {
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 18px 60px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6b35, #e85d26);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.6);
+        }
+
+        .download-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* 系统要求 */
+        .requirements {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .requirements h2 {
+            color: #4ecdc4;
+            margin-bottom: 20px;
+        }
+
+        .requirements table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .requirements td {
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #bbb;
+        }
+
+        .requirements td:first-child {
+            color: #fff;
+            font-weight: bold;
+            width: 120px;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+            font-size: 0.85em;
+        }
+
+        /* 视频区域 */
+        .video-section {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .video-section h2 {
+            color: #4ecdc4;
+            margin-bottom: 20px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-particles"></div>
+
+    <div class="container">
+        <!-- 标题区 -->
+        <div class="hero">
+            <h1>第三人称战斗爬塔游戏</h1>
+            <p class="subtitle">基于UE5与GAS框架开发的硬核动作游戏</p>
+            <span class="version">v1.0 正式版</span>
+        </div>
+
+        <!-- 游戏介绍 -->
+        <div class="intro">
+            <h2>游戏简介</h2>
+            <p>一款基于虚幻引擎5开发的第三人称动作游戏。玩家需要在波次推进的战斗中，利用轻重攻击连击、终结技、翻滚闪避、格挡反击、怒气爆发等丰富的战斗技巧，击败一波又一波越来越强的敌人。</p>
+            <p>游戏包含9种差异化敌人——近战守卫者会围绕你侧移伺机攻击，远程冰锥术士会保持距离释放投射物，召唤型Boss会在血量降低时召唤小怪增援。三档难度满足不同水平的玩家。</p>
+        </div>
+
+        <!-- 演示视频 -->
+        <div class="video-section">
+            <h2>游戏演示</h2>
+            <div class="video-wrapper">
+                <iframe src="//player.bilibili.com/player.html?bvid=BV1S1mXBEEqD&page=1&autoplay=0"
+                        scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- 特性卡片 -->
+        <div class="features">
+            <div class="feature-card">
+                <h3>丰富的战斗系统</h3>
+                <p>轻重攻击连击、终结技跳转、完美格挡反击、怒气满技远程挥砍，打击感拉满</p>
+            </div>
+            <div class="feature-card">
+                <h3>智能敌人AI</h3>
+                <p>9种差异化敌人，基于行为树与EQS实现围绕、侧移、逃离、自卫反击等行为</p>
+            </div>
+            <div class="feature-card">
+                <h3>波次生存模式</h3>
+                <p>DataTable驱动的波次配置，简单/普通/困难三档难度，挑战你的操作极限</p>
+            </div>
+            <div class="feature-card">
+                <h3>UE5画面品质</h3>
+                <p>基于虚幻引擎5开发，Niagara粒子特效、动态材质、流畅60FPS体验</p>
+            </div>
+        </div>
+
+        <!-- 下载区域 -->
+        <div class="download-section">
+            <h2>下载游戏</h2>
+            <p class="size-info">文件大小：约 1.9 GB | 平台：Windows 10/11 64位</p>
+            <!-- ↓↓↓ 把这里的链接替换成你上传后的实际下载地址 ↓↓↓ -->
+            <a href="https://github.com/LaoY228/ThirdPersonTowerGame/releases/download/v1.0/_Setup.exe" class="download-btn">
+                下载游戏安装包
+            </a>
+            <!-- ↑↑↑ 替换上面的href链接 ↑↑↑ -->
+        </div>
+
+        <!-- 系统要求 -->
+        <div class="requirements">
+            <h2>系统要求</h2>
+            <table>
+                <tr><td>操作系统</td><td>Windows 10 / 11 (64位)</td></tr>
+                <tr><td>处理器</td><td>Intel Core i5 或同等性能</td></tr>
+                <tr><td>内存</td><td>8 GB RAM</td></tr>
+                <tr><td>显卡</td><td>NVIDIA GTX 1060 / AMD RX 580 或更高</td></tr>
+                <tr><td>存储空间</td><td>约 2.5 GB 可用空间</td></tr>
+                <tr><td>DirectX</td><td>版本 11</td></tr>
+            </table>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>© 2026 第三人称战斗爬塔游戏 | 洛阳理工学院 人工智能学院 毕业设计作品</p>
+        </div>
+    </div>
+</body>
+</html>
